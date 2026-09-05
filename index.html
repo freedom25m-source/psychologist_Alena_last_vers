@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КПТ + ТЭС — восстановление нервной системы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- CSS Variables ---------- */
+    :root {
+      --color-bg: #f7faf7;
+      --color-text: #2d3e2d;
+      --color-primary: #8ba88b;
+      --color-primary-light: #b5d0b5;
+      --color-primary-dark: #6a8a6a;
+      --color-accent: #e8f0e8;
+      --color-card-bg: rgba(255, 255, 255, 0.7);
+      --color-shadow: rgba(100, 120, 100, 0.12);
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Inter', sans-serif;
+      --header-height: 70px;
+      --max-width: 1200px;
+      --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* ---------- Reset & Base ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      font-weight: 400;
+      padding-top: var(--header-height);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul, ol {
+      list-style: none;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Typography ---------- */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+    }
+    h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      margin-bottom: 0.5em;
+      position: relative;
+    }
+    h3 {
+      font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+      margin-bottom: 0.5em;
+    }
+
+    /* ---------- Header ---------- */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      background: rgba(247, 250, 247, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.04);
+      z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    .header.scrolled {
+      background: rgba(247, 250, 247, 0.96);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--color-text);
+      letter-spacing: -0.02em;
+    }
+    .logo span {
+      color: var(--color-primary);
+    }
+
+    .nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav a:hover {
+      color: var(--color-primary-dark);
+    }
+    .nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-primary);
+      transition: width var(--transition);
+    }
+    .nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      font-size: 1.6rem;
+      background: none;
+      border: none;
+      color: var(--color-text);
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      min-height: calc(100vh - var(--header-height));
+      display: flex;
+      align-items: center;
+      padding: 40px 0;
+      background: linear-gradient(135deg, #eef5ee 0%, #dce8dc 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -10%;
+      width: 70%;
+      height: 120%;
+      background: radial-gradient(circle at 70% 50%, rgba(139, 168, 139, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+    .hero-content h1 {
+      margin-bottom: 0.3em;
+    }
+    .hero-content .subhead {
+      font-size: 1.2rem;
+      font-weight: 300;
+      margin-bottom: 2rem;
+      color: var(--color-primary-dark);
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+      padding: 80px 0;
+    }
+    section:nth-child(even) {
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    /* ---------- Cards ---------- */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin-top: 30px;
+    }
+    .card {
+      background: var(--color-card-bg);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 30px var(--color-shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 40px rgba(100, 120, 100, 0.18);
+    }
+    .card i {
+      color: var(--color-primary);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .card h4 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .card p, .card li {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #3d4f3d;
+    }
+    .card ul {
+      padding-left: 0;
+      margin-top: 8px;
+    }
+    .card ul li {
+      padding-left: 20px;
+      position: relative;
+      margin-bottom: 4px;
+    }
+    .card ul li::before {
+      content: '•';
+      color: var(--color-primary);
+      font-weight: 700;
+      position: absolute;
+      left: 0;
+    }
+
+    /* ---------- Feature list (for symptoms) ---------- */
+    .feature-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .feature-item {
+      background: rgba(139, 168, 139, 0.08);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-weight: 400;
+      transition: background var(--transition);
+      font-size: 0.95rem;
+    }
+    .feature-item i {
+      color: var(--color-primary);
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .feature-item:hover {
+      background: rgba(139, 168, 139, 0.18);
+    }
+
+    /* ---------- Scientific block ---------- */
+    .scientific-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 30px 0;
+    }
+    .scientific-item {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      border: 1px solid rgba(139, 168, 139, 0.15);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+    .scientific-item i {
+      color: var(--color-primary);
+      font-size: 2rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    /* ---------- Contraindications ---------- */
+    .contra-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .contra-item {
+      background: rgba(200, 70, 70, 0.06);
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      border-left: 3px solid #c44;
+    }
+    .contra-item i {
+      color: #c44;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-block {
+      background: rgba(139, 168, 139, 0.1);
+      border-radius: 32px;
+      padding: 40px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-top: 30px;
+    }
+    .contact-block .info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .contact-block .info a {
+      font-weight: 600;
+      color: var(--color-text);
+      font-size: 1.2rem;
+    }
+    .contact-block .info i {
+      color: var(--color-primary);
+      width: 24px;
+    }
+
+    /* ---------- Animations on scroll ---------- */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-up.delay-1 { transition-delay: 0.1s; }
+    .fade-up.delay-2 { transition-delay: 0.2s; }
+    .fade-up.delay-3 { transition-delay: 0.3s; }
+    .fade-up.delay-4 { transition-delay: 0.4s; }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 768px) {
+      :root {
+        --header-height: 60px;
+      }
+      .nav {
+        position: absolute;
+        top: var(--header-height);
+        left: 0;
+        width: 100%;
+        background: rgba(247, 250, 247, 0.98);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        padding: 20px 24px;
+        gap: 1.2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        transform: translateY(-120%);
+        transition: transform 0.4s ease;
+        border-top: 1px solid rgba(139,168,139,0.2);
+      }
+      .nav.active {
+        transform: translateY(0);
+      }
+      .nav-toggle {
+        display: block;
+      }
+      section {
+        padding: 60px 0;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-block {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .hero {
+        min-height: 80vh;
+        padding: 20px 0;
+      }
+      .hero-content .subhead {
+        font-size: 1rem;
+      }
+      .scientific-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .contra-grid {
+        grid-template-columns: 1fr;
+      }
+      .feature-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 16px;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+      .scientific-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- Scrollbar ---------- */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e8efe8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-primary);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-primary-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="header">
+    <div class="logo">КПТ<span>+</span>ТЭС</div>
+    <nav class="nav" id="nav">
+      <a href="#problem">Проблема</a>
+      <a href="#method">Метод</a>
+      <a href="#endorfin">Эндорфины</a>
+      <a href="#indications">Показания</a>
+      <a href="#science">Наука</a>
+      <a href="#session">Сеанс</a>
+      <a href="#safety">Безопасность</a>
+      <a href="#contact">Контакты</a>
+      <a href="about.html">О компании</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Меню">
+      <i class="fas fa-bars"></i>
+    </button>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="container hero-content">
+      <h1>Комплексная терапия КПТ + ТЭС восстановление нервной системы для взрослых и детей</h1>
+      <p class="subhead">Хронический стресс, тревога и эмоциональное выгорание редко остаются личной проблемой одного человека. Со временем они начинают разрушать качество жизни всей семьи.</p>
+    </div>
+  </section>
+
+  <!-- ========== PROBLEM ========== -->
+  <section id="problem">
+    <div class="container">
+      <h2>Если вы или ваши близкие сталкиваетесь с тем, что:</h2>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fas fa-circle"></i> Необъяснимая раздражительность стала нормой: вы срываетесь на супруга или детей из-за мелочей, а затем мучаетесь чувством вины и стыда.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Отдых не приносит облегчения: вы просыпаетесь уже уставшим, нарастает зрительная усталость, а любая задача кажется непосильной.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Страдают дети: ребенок не может сосредоточиться в школе, стал плаксивым, агрессивным или замкнутым, у него участились простудные заболевания.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Тело живет в напряжении: постоянные головные боли, ком в горле, спазмы в животе, бессонница или поверхностный сон с пробуждениями под утро.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Эмоции вышли из-под контроля: слезливость, беспричинный страх, панические атаки или, наоборот, эмоциональное онемение и апатия.</div>
+      </div>
+      <p style="margin-top: 2rem; font-weight: 500; background: rgba(139,168,139,0.1); padding: 16px 24px; border-radius: 16px; border-left: 4px solid var(--color-primary);">
+        <i class="fas fa-info-circle" style="color: var(--color-primary);"></i>
+        Важно понимать, что это не «плохой характер», не лень и не слабость. Это физиологические признаки того, что нервная система истощена и работает на пределе своих возможностей.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== METHOD ========== -->
+  <section id="method">
+    <div class="container">
+      <h2>Что такое метод КПТ + ТЭС в одной сессии?</h2>
+      <p style="font-size: 1.1rem; font-weight: 300; color: var(--color-primary-dark); margin-bottom: 2rem;">Это современный клинический подход, объединяющий два взаимодополняющих метода в рамках одного визита к специалисту:</p>
+      <div class="cards-grid">
+        <div class="card fade-up delay-1">
+          <i class="fas fa-brain"></i>
+          <h4>КПТ</h4>
+          <p>Когнитивно-поведенческая терапия - это работа с мыслями, эмоциями и поведением. Помогает выявить деструктивные паттерны (например, привычку катастрофизировать (думать, что случится обязательно УЖАС) или избегать сложных ситуаци и сформировать новые, здоровые стратегии реагирования.</p>
+        </div>
+        <div class="card fade-up delay-2">
+          <i class="fas fa-bolt"></i>
+          <h4>ТЭС</h4>
+          <p>Транскраниальная электростимуляция - физиотерапевтический метод, который мягко и избирательно активирует собственные защитные системы мозга через слабые импульсы электрического тока.</p>
+        </div>
+      </div>
+      <div style="margin-top: 30px; background: var(--color-card-bg); backdrop-filter: blur(4px); border-radius: 24px; padding: 28px 30px; border: 1px solid rgba(255,255,255,0.7);">
+        <h3 style="font-family: var(--font-serif);">В чем особенность метода?</h3>
+        <p>Когда нервная система находится в состоянии хронического напряжения, мозгу не хватает биохимического ресурса, чтобы эффективно воспринимать психотерапевтические техники. ТЭС создает физиологический фундамент, а именно снижает уровень кортизола, нормализует сон и запускает выработку собственных «гормонов спокойствия». В этом состоянии техники КПТ усваиваются быстрее, а результат становится более глубоким и устойчивым.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ENDORFIN ========== -->
+  <section id="endorfin">
+    <div class="container">
+      <h2>Биологическая основа -- это роль эндорфинов и эндорфинодефицит.</h2>
+      <p>Именно эндорфины обеспечивают здоровье и нормальное функционирование всех органов и систем. Они вызывают множество эффектов, полезных и необходимых для организма, обеспечивают его сопротивляемость и способствуют выздоровлению.</p>
+      <h3 style="margin-top: 30px;">Шесть ключевых функций эндорфинов:</h3>
+      <div class="cards-grid">
+        <div class="card fade-up delay-1"><i class="fas fa-shield-alt"></i><p>Обладают мощным противоболевым действием.</p></div>
+        <div class="card fade-up delay-2"><i class="fas fa-heart"></i><p>Являются антистрессорными гормонами.</p></div>
+        <div class="card fade-up delay-3"><i class="fas fa-immune"></i><p>Активируют иммунную систему, нормализуют баланс цитокинов.</p></div>
+        <div class="card fade-up delay-4"><i class="fas fa-hand-holding-heart"></i><p>Способствуют заживлению при травмах, ранах и язвах.</p></div>
+        <div class="card fade-up delay-1"><i class="fas fa-clock"></i><p>Препятствуют старению путем удаления перекисных соединений.</p></div>
+        <div class="card fade-up delay-2"><i class="fas fa-brain"></i><p>Снимают утомление, улучшают внимание и память.</p></div>
+      </div>
+
+      <h3 style="margin-top: 40px;">Признаки, жалобы, симптомы и синдромы, позволяющие заподозрить эндорфинодефицит:</h3>
+      <div class="feature-list">
+        <div class="feature-item"><i class="fas fa-circle"></i> Нарастающая зрительная усталость, в том числе при работе с компьютером.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Необъяснимая слабость, быстрая утомляемость.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Неспособность сосредоточиться, четко мыслить, принимать решения.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Объективно неоправданное пониженное, тоскливое настроение, слезливость, тревожность, беспричинный страх.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Необъяснимая нетерпимость, раздражительность.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Хронические запоры или поносы, не связанные с инфекцией или очевидным нарушением питания.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Необъяснимо частые всесезонные простудные заболевания или обострения хронических заболеваний носоглотки.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Игромания, токсикомания, алкоголизация и опийная наркомания.</div>
+        <div class="feature-item"><i class="fas fa-circle"></i> Дошкольно-школьная дезадаптация, дефицит внимания с гиперактивностью у детей.</div>
+      </div>
+      <p style="margin-top: 20px; font-style: italic; color: var(--color-primary-dark);">Наличие этих признаков делает показанным включение в комплекс лечебно-профилактических мероприятий, направленных на купирование эндорфинодефицита.</p>
+    </div>
+  </section>
+
+  <!-- ========== INDICATIONS ========== -->
+  <section id="indications">
+    <div class="container">
+      <h2>Показания к применению.</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 30px;">
+        <div class="card fade-up delay-1">
+          <i class="fas fa-user"></i>
+          <h4>Для взрослых</h4>
+          <ul>
+            <li>Депрессивные и тревожные состояния: ТЭС-терапия помогает восстановить эмоциональный баланс, нормализовать сон и вернуть интерес к жизни, снижая потребность в высоких дозах медикаментов или безмедикаментозное восстановление.</li>
+            <li>Хроническая и нейропатическая боль: как лечить с помощью транскраниальной электростимуляции? Метод избирательно активирует противоболевые системы мозга, снижая жжение, прострелы и онемение (при диабетической полинейропатии, постгерпетической невралгии, радикулопатии, фибромиалгии).</li>
+            <li>Посттравматическое стрессовое расстройство (ПТСР): стабилизация нервной системы позволяет безопасно перерабатывать травматический опыт без риска диссоциации или паники.</li>
+            <li>Эмоциональное выгорание и хроническая усталость: восстановление энергетического ресурса и способности радоваться.</li>
+          </ul>
+        </div>
+        <div class="card fade-up delay-2">
+          <i class="fas fa-child"></i>
+          <h4>Для детей и подростков (с 5 лет)</h4>
+          <ul>
+            <li>Синдром дефицита внимания с гиперактивностью (СДВГ).</li>
+            <li>Школьная дезадаптация и трудности в обучении.</li>
+            <li>Девиантное поведение подростков.</li>
+            <li>Нейрогенные энурезы.</li>
+            <li>Повышенная тревожность, детские страхи, эмоциональная нестабильность (вспыльчивость, плаксивость).</li>
+            <li>Частые обострения хронических заболеваний носоглотки на фоне стресса.</li>
+          </ul>
+        </div>
+        <div class="card fade-up delay-3">
+          <i class="fas fa-users"></i>
+          <h4>Для семейной системы</h4>
+          <p>Важно учитывать, что состояние родителей напрямую влияет на детей. Хроническое напряжение, раздражительность и выгорание взрослого создают токсичный эмоциональный фон в семье. Работая с родителем по протоколу КПТ + ТЭС, мы не только возвращаем ему ресурс и спокойствие, но и опосредованно помогаем ребенку, разрывая порочный круг передачи тревоги.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SCIENCE ========== -->
+  <section id="science">
+    <div class="container">
+      <h2>Научное обоснование и признание</h2>
+      <p style="font-size: 1.1rem; font-weight: 300; color: var(--color-primary-dark); margin-bottom: 2rem;">ТЭС разработан с соблюдением принципов доказательной медицины в Институте физиологии им. И.П. Павлова РАН более 30 лет назад под руководством д.м.н., профессора В.П. Лебедева.</p>
+      <div style="background: rgba(139,168,139,0.06); border-radius: 24px; padding: 30px; margin-bottom: 30px;">
+        <p style="font-weight: 600; font-size: 1.1rem;">На сегодняшний день это единственный научно обоснованный физиотерапевтический способ повышения уровня эндорфина в организме, имеющий высший уровень доказательности (класс А), подтвержденный методами двойного слепого плацебо-контролируемого исследования.</p>
+      </div>
+      <div class="scientific-grid">
+        <div class="scientific-item"><i class="fas fa-medal"></i> Международный диплом и медаль имени академика П.П. Капицы. (Научное открытие зарегистрировано за № 237 в 2003 г., приоритет 1996 года).</div>
+        <div class="scientific-item"><i class="fas fa-trophy"></i> Премии Правительства Российской Федерации в области науки и техники (2004 и 2012 годы).</div>
+        <div class="scientific-item"><i class="fas fa-award"></i> Гран-при Форума «Российский промышленник-2008» за лучший инновационный проект в области здравоохранения.</div>
+        <div class="scientific-item"><i class="fas fa-globe-asia"></i> Гран-при II Международного съезда изобретателей (Таиланд, 2009) за лучшее изобретение, зовущее вперед.</div>
+        <div class="scientific-item"><i class="fas fa-file-alt"></i> Более 120 дипломов, медалей и наград российских и международных форумов.</div>
+        <div class="scientific-item"><i class="fas fa-microscope"></i> Метод подтвержден более чем 1700 научными публикациями, 175 кандидатскими и 30 докторскими диссертациями, и применяется в тысячах медицинских учреждений (включая Военно-медицинскую академию им. С.М. Кирова, НИИ им. В.М. Бехтерева, Институт иммунологии РАМН).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SESSION ========== -->
+  <section id="session">
+    <div class="container">
+      <h2>Как проходит сеанс</h2>
+      <p style="font-size: 1.1rem; font-weight: 300; color: var(--color-primary-dark); margin-bottom: 2rem;">Длительность комплексной сессии составляет 60--80 минут:</p>
+      <div class="cards-grid">
+        <div class="card fade-up delay-1">
+          <i class="fas fa-comments"></i>
+          <h4>1. КПТ-блок (30--40 мин)</h4>
+          <p>Обсуждение текущего состояния, работа с мыслями и реакциями, освоение техник саморегуляции.</p>
+        </div>
+        <div class="card fade-up delay-2">
+          <i class="fas fa-bolt"></i>
+          <h4>2. ТЭС-процедура (20--30 мин)</h4>
+          <p>На кожу головы (лоб и область за ушами) накладываются мягкие электроды. Подается слабый импульсный ток. Пациент чувствует лишь легкое, комфортное покалывание. В это время можно расслабиться, закрыть глаза или спокойно продолжать беседу со специалистом.</p>
+        </div>
+        <div class="card fade-up delay-3">
+          <i class="fas fa-handshake"></i>
+          <h4>3. Интеграция (5--10 мин)</h4>
+          <p>Обсуждение ощущений, закрепление полученного навыка.</p>
+        </div>
+      </div>
+      <div style="margin-top: 30px; background: var(--color-card-bg); border-radius: 20px; padding: 24px 28px; border: 1px solid rgba(255,255,255,0.7);">
+        <h4 style="font-family: var(--font-serif);">Курс</h4>
+        <p>Стандартно рекомендуется 8--12 процедур с частотой 1--2 раза в неделю. Первые улучшения (нормализация сна, снижение остроты тревоги) пациенты часто отмечают уже после 3--5 сеанса. Устойчивый эффект сохраняется от 3 месяцев до 1 года.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SAFETY ========== -->
+  <section id="safety">
+    <div class="container">
+      <h2>Безопасность и противопоказания</h2>
+      <p>ТЭС-терапия неинвазивна (без проникновения через кожные покровы), селективна (избирательно стимулирует только защитные структуры мозга) и не вызывает привыкания. Однако, как и у любого медицинского метода, у нее есть четкие противопоказания.</p>
+      <p style="margin-top: 10px; font-weight: 600;">ТЭС-терапия НЕ назначается при:</p>
+      <div class="contra-grid">
+        <div class="contra-item"><i class="fas fa-ban"></i> Судорожных состояниях, эпилепсии.</div>
+        <div class="contra-item"><i class="fas fa-ban"></i> Острых травмах и опухолях головного мозга, инфекционных поражениях ЦНС.</div>
+        <div class="contra-item"><i class="fas fa-ban"></i> Гипертонических кризах.</div>
+        <div class="contra-item"><i class="fas fa-ban"></i> Гидроцефалии.</div>
+        <div class="contra-item"><i class="fas fa-ban"></i> Острых психических расстройствах.</div>
+        <div class="contra-item"><i class="fas fa-ban"></i> Тиреотоксикозе.</div>
+        <div class="contra-item"><i class="fas fa-ban"></i> Мерцательной аритмии.</div>
+        <div class="contra-item"><i class="fas fa-ban"></i> Наличии повреждений кожи в местах наложения электродов.</div>
+        <div class="contra-item"><i class="fas fa-ban"></i> Наличии вживленных кардиостимуляторов.</div>
+        <div class="contra-item"><i class="fas fa-ban"></i> Возрасте до 5 лет.</div>
+      </div>
+      <p style="margin-top: 16px; font-size: 0.95rem;">Беременность (I триместр) является относительным противопоказанием и требует консультации врача.</p>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <div class="container">
+      <h2>Запись на консультацию</h2>
+      <p>Наличие описанных симптомов --- это сигнал о том, что нервной системе требуется профессиональная поддержка. Метод КПТ + ТЭС позволяет воздействовать на причину состояния комплексно, возвращая качество жизни, спокойствие и радость как взрослому, так и его семье.</p>
+      <p>Для определения показаний и подбора индивидуального протокола необходима первичная консультация-диагностика.</p>
+      <div class="contact-block">
+        <div class="info">
+          <div><i class="fas fa-phone-alt"></i> <a href="tel:+79787454366">+7 (978) 74 54 366</a></div>
+          <div><i class="fas fa-map-marker-alt"></i> г. Симферополь, ул. Чехова, 15/6, клиник «Феминна фэмили»</div>
+        </div>
+      </div>
+      <p style="margin-top: 20px; font-style: italic; text-align: center; color: var(--color-primary-dark);">ТЭС-терапия. Лечение с удовольствием и научным подходом.</p>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER (отсутствует) ========== -->
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    (function() {
+      const toggle = document.getElementById('navToggle');
+      const nav = document.getElementById('nav');
+      toggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        nav.classList.toggle('active');
+        const icon = toggle.querySelector('i');
+        if (nav.classList.contains('active')) {
+          icon.className = 'fas fa-times';
+        } else {
+          icon.className = 'fas fa-bars';
+        }
+      });
+
+      document.querySelectorAll('.nav a').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('active');
+          const icon = toggle.querySelector('i');
+          icon.className = 'fas fa-bars';
+        });
+      });
+
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 30) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      });
+
+      const fadeElements = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.15,
+        rootMargin: '0px 0px -30px 0px'
+      });
+
+      fadeElements.forEach(el => observer.observe(el));
+    })();
+  </script>
+
+</body>
+</html>
